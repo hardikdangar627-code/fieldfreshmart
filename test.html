@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Field FreshMart - Grocery App</title>
+</head>
+<style>
+body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #e0fbe4;
+    }
+    
+    /* Animated Background Elements */
+    .animated-background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: -1;
+      pointer-events: none;
+    }
+    
+    .floating-item {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      opacity: 0.6;
+      animation: float 15s linear infinite;
+    }
+    
+    .floating-item:nth-child(1) {
+      background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="%23ff6b6b"/><text x="50" y="60" text-anchor="middle" fill="white" font-size="20">🍎</text></svg>');
+      top: 10%;
+      left: 10%;
+      animation-delay: 0s;
+    }
+    
+    .floating-item:nth-child(2) {
+      background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="%23ffd93d"/><text x="50" y="60" text-anchor="middle" fill="white" font-size="20">🍌</text></svg>');
+      top: 20%;
+      left: 80%;
+      animation-delay: 2s;
+    }
+    
+    .floating-item:nth-child(3) {
+      background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="%234ecdc4"/><text x="50" y="60" text-anchor="middle" fill="white" font-size="20">🥕</text></svg>');
+      top: 60%;
+      left: 5%;
+      animation-delay: 4s;
+    }
+    
+    .floating-item:nth-child(4) {
+      background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="%23a8e6cf"/><text x="50" y="60" text-anchor="middle" fill="white" font-size="20">🥬</text></svg>');
+      top: 30%;
+      left: 70%;
+      animation-delay: 6s;
+    }
+    
+    .floating-item:nth-child(5) {
+      background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="%23ff8b94"/><text x="50" y="60" text-anchor="middle" fill="white" font-size="20">🍅</text></svg>');
+      top: 70%;
+      left: 85%;
+      animation-delay: 8s;
+    }
+    
+    .floating-item:nth-child(6) {
+      background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="%23ffd700"/><text x="50" y="60" text-anchor="middle" fill="white" font-size="20">🍊</text></svg>');
+      top: 80%;
+      left: 20%;
+      animation-delay: 10s;
+    }
+    
+    .floating-item:nth-child(7) {
+      background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="%23dda0dd"/><text x="50" y="60" text-anchor="middle" fill="white" font-size="20">🥑</text></svg>');
+      top: 15%;
+      left: 50%;
+      animation-delay: 12s;
+    }
+    
+    .floating-item:nth-child(8) {
+      background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="%23ff6347"/><text x="50" y="60" text-anchor="middle" fill="white" font-size="20">🍓</text></svg>');
+      top: 50%;
+      left: 90%;
+      animation-delay: 14s;
+    }
+    
+    .floating-item:nth-child(9) {
+      background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="%2390ee90"/><text x="50" y="60" text-anchor="middle" fill="white" font-size="20">🥦</text></svg>');
+      top: 85%;
+      left: 60%;
+      animation-delay: 16s;
+    }
+    
+    .floating-item:nth-child(10) {
+      background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="%23ffa500"/><text x="50" y="60" text-anchor="middle" fill="white" font-size="20">🥭</text></svg>');
+      top: 40%;
+      left: 30%;
+      animation-delay: 18s;
+    }
+    
+    .floating-item:nth-child(11) {
+      background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="%23ffb6c1"/><text x="50" y="60" text-anchor="middle" fill="white" font-size="20">🥛</text></svg>');
+      top: 25%;
+      left: 15%;
+      animation-delay: 20s;
+    }
+    
+    .floating-item:nth-child(12) {
+      background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="%23f4a460"/><text x="50" y="60" text-anchor="middle" fill="white" font-size="20">🥖</text></svg>');
+      top: 75%;
+      left: 75%;
+      animation-delay: 22s;
+    }
+    
+    .floating-item:nth-child(13) {
+      background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="%23daa520"/><text x="50" y="60" text-anchor="middle" fill="white" font-size="20">🥚</text></svg>');
+      top: 45%;
+      left: 85%;
+      animation-delay: 24s;
+    }
+    
+    .floating-item:nth-child(14) {
+      background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="%23cd853f"/><text x="50" y="60" text-anchor="middle" fill="white" font-size="20">🥜</text></svg>');
+      top: 90%;
+      left: 40%;
+      animation-delay: 26s;
+    }
+    
+    .floating-item:nth-child(15) {
+      background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="%23ff69b4"/><text x="50" y="60" text-anchor="middle" fill="white" font-size="20">🍇</text></svg>');
+      top: 35%;
+      left: 60%;
+      animation-delay: 28s;
+    }
+    
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.6;
+      }
+      90% {
+        opacity: 0.6;
+      }
+      100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+    
+    .splash-screen {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #39b54a 0%, #2d8a3e 50%, #1f5f2a 100%);
+      color: white;
+      font-size: 3rem;
+      font-weight: bold;
+      animation: fadeIn 3s ease-in-out forwards;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .splash-content {
+      text-align: center;
+      z-index: 10;
+      position: relative;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 40px;
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+    
+    @keyframes fadeIn { 
+      0% { opacity: 0; transform: scale(0.8); } 
+      100% { opacity: 1; transform: scale(1); } 
+    }
+
+    .login-modal, .filter-modal {
+      display: none;
+      position: fixed;
+      z-index: 10;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      justify-content: center;
+      align-items: center;
+    }
+    .login-container, .filter-container {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      width: 300px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    .input-group { margin-bottom: 15px; text-align: left; }
+    .input-group label { display: block; font-weight: bold; }
+    .input-group input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    .error {
+      color: red;
+      font-size: 12px;
+      display: none;
+    }
+    .login-btn, .filter-container button {
+      background: #39b54a;
+      color: white;
+      border: none;
+      padding: 10px;
+      width: 100%;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .toggle-tab {
+      margin-top: 10px;
+      color: #39b54a;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .app-screen, #shop-section {
+      max-width: 1200px;
+      margin: 20px auto;
+      border: 2px solid #000;
+      border-radius: 25px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      padding-bottom: 20px;
+      display: none;
+    }
+    .header {
+      background: #39b54a;
+      padding: 10px;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .header button, .header select {
+      background: white;
+      color: #39b54a;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+      margin: 4px;
+    }
+    .search-bar {
+      flex: 1;
+      margin: 0 10px;
+    }
+    .search-bar input {
+      width: 100%;
+      padding: 6px 10px;
+      border-radius: 20px;
+      border: none;
+    }
+    .banner {
+      background: #dfffd8;
+      text-align: center;
+      padding: 20px 10px;
+    }
+    .discount-circle {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: yellowgreen;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 10px auto;
+      font-size: 16px;
+    }
+    .weekend {
+      margin: 10px;
+      text-align: center;
+    }
+    .weekend button {
+      background: rgb(96, 136, 15);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 20px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 20px;
+      padding: 10px;
+    }
+    .product-card {
+      background: #f9f9f9;
+      border-radius: 10px;
+      padding: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .product-card img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+    .product-card h4, .product-card p {
+      margin: 5px 0;
+    }
+    .product-card button {
+      background: #39b54a;
+      color: white;
+      border: none;
+      padding: 5px;
+      width: 100%;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    #cart-page, #payment-page {
+      margin: 20px;
+      padding: 10px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      display: none;
+    }
+
+    #cart-page button, #payment-page button, #shop-section .back-btn {
+      background: rgb(92, 131, 14);
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    #payment-page input {
+      width: 95%;
+      margin-bottom: 10px;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+        button {
+            background-color: #61ba65; /* Default button color */
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #8bc88e; /* Color on hover */
+            cursor: pointer;
+            transform: scale(1.05); /* Slight zoom effect */
+        }
+      </style>
+<body>
+
+  <div class="splash-screen" id="splash-screen">
+    <div class="splash-content">
+      <img src="images/splogo.png" alt="Field FreshMart Logo" style="height: 200px; margin-bottom: 20px;">
+      <div style="font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;">Field FreshMart</div>
+    </div>
+    <div class="animated-background">
+      <div class="floating-item"></div>
+      <div class="floating-item"></div>
+      <div class="floating-item"></div>
+      <div class="floating-item"></div>
+      <div class="floating-item"></div>
+      <div class="floating-item"></div>
+      <div class="floating-item"></div>
+      <div class="floating-item"></div>
+      <div class="floating-item"></div>
+      <div class="floating-item"></div>
+      <div class="floating-item"></div>
+      <div class="floating-item"></div>
+      <div class="floating-item"></div>
+      <div class="floating-item"></div>
+      <div class="floating-item"></div>
+    </div>
+  </div>
+  
+
+  <div class="app-screen" id="app-screen">
+    <div class="animated-background">
+      <div class="floating-item"></div>
+      <div class="floating-item"></div>
+      <div class="floating-item"></div>
+      <div class="floating-item"></div>
+      <div class="floating-item"></div>
+      <div class="floating-item"></div>
+      <div class="floating-item"></div>
+      <div class="floating-item"></div>
+      <div class="floating-item"></div>
+      <div class="floating-item"></div>
+      <div class="floating-item"></div>
+      <div class="floating-item"></div>
+      <div class="floating-item"></div>
+      <div class="floating-item"></div>
+      <div class="floating-item"></div>
+    </div>
+    <div class="header">
+        <img src="images/logo2.jpg" alt="Field FreshMart Logo" style="height:40px; margin-right:10px; border-radius: 10px;">
+        <button onclick="openFilterModal()">Filter</button>
+      <select onchange="filterByCategory(this.value)">
+        <option value="">All Categories</option>
+        <option value="Fruits">Fruits</option>
+        <option value="Vegetables">Vegetables</option>
+        <option value="Dairy">Dairy</option>
+        <option value="Bakery">Bakery</option>
+        <option value="Meat & Poultry">Meat & Poultry</option>
+        <option value="Seafood">Seafood</option>
+        <option value="Beverages">Beverages</option>
+        <option value="Snacks">Snacks</option>
+        <option value="Condiments">Condiments</option>
+        <option value="Grains & Cereals">Grains & Cereals</option>
+        <option value="Canned Goods">Canned Goods</option>
+        <option value="Frozen Foods">Frozen Foods</option>
+        <option value="Organic">Organic</option>
+        <option value="Health & Wellness">Health & Wellness</option>
+      </select>
+      <select onchange="filterByBrand(this.value)">
+        <option value="">All Brands</option>
+        <option value="Nature's Best">Nature's Best</option>
+        <option value="Green Valley">Green Valley</option>
+        <option value="Citrus Fresh">Citrus Fresh</option>
+        <option value="Tropical Delight">Tropical Delight</option>
+        <option value="Berry Farm">Berry Farm</option>
+        <option value="Garden Fresh">Garden Fresh</option>
+        <option value="Root Harvest">Root Harvest</option>
+        <option value="Veggie Plus">Veggie Plus</option>
+        <option value="Leafy Greens">Leafy Greens</option>
+        <option value="Colorful Harvest">Colorful Harvest</option>
+        <option value="Dairy Pure">Dairy Pure</option>
+        <option value="Creamy Delight">Creamy Delight</option>
+        <option value="Cheese Masters">Cheese Masters</option>
+        <option value="Golden Dairy">Golden Dairy</option>
+        <option value="Rich Cream">Rich Cream</option>
+        <option value="Bread Masters">Bread Masters</option>
+        <option value="French Bakery">French Bakery</option>
+        <option value="Sweet Dreams">Sweet Dreams</option>
+        <option value="Cookie House">Cookie House</option>
+        <option value="Muffin Delight">Muffin Delight</option>
+        <option value="Fresh Poultry">Fresh Poultry</option>
+        <option value="Prime Cuts">Prime Cuts</option>
+        <option value="Pork Masters">Pork Masters</option>
+        <option value="Lamb Fresh">Lamb Fresh</option>
+        <option value="Turkey Farm">Turkey Farm</option>
+        <option value="Ocean Fresh">Ocean Fresh</option>
+        <option value="Coastal Catch">Coastal Catch</option>
+        <option value="Deep Sea">Deep Sea</option>
+        <option value="Fresh Catch">Fresh Catch</option>
+        <option value="Crab Delight">Crab Delight</option>
+        <option value="Juice Plus">Juice Plus</option>
+        <option value="Tea Masters">Tea Masters</option>
+        <option value="Coffee Roasters">Coffee Roasters</option>
+        <option value="Pure Water">Pure Water</option>
+        <option value="Power Boost">Power Boost</option>
+        <option value="Crispy Crunch">Crispy Crunch</option>
+        <option value="Nutty Delight">Nutty Delight</option>
+        <option value="Pop Master">Pop Master</option>
+        <option value="Choco Delight">Choco Delight</option>
+        <option value="Crispy Bites">Crispy Bites</option>
+        <option value="Sauce Masters">Sauce Masters</option>
+        <option value="Spice Delight">Spice Delight</option>
+        <option value="Creamy Sauce">Creamy Sauce</option>
+        <option value="Spicy Heat">Spicy Heat</option>
+        <option value="Asian Taste">Asian Taste</option>
+        <option value="Rice Masters">Rice Masters</option>
+        <option value="Ancient Grains">Ancient Grains</option>
+        <option value="Healthy Grains">Healthy Grains</option>
+        <option value="Pasta House">Pasta House</option>
+        <option value="Mediterranean">Mediterranean</option>
+        <option value="Preserved Fresh">Preserved Fresh</option>
+        <option value="Bean Masters">Bean Masters</option>
+        <option value="Ocean Preserved">Ocean Preserved</option>
+        <option value="Corn Fresh">Corn Fresh</option>
+        <option value="Fruit Preserved">Fruit Preserved</option>
+        <option value="Frozen Delight">Frozen Delight</option>
+        <option value="Frozen Fresh">Frozen Fresh</option>
+        <option value="Creamy Ice">Creamy Ice</option>
+        <option value="Frozen Catch">Frozen Catch</option>
+        <option value="Crispy Frozen">Crispy Frozen</option>
+        <option value="Pure Nature">Pure Nature</option>
+        <option value="Organic Farm">Organic Farm</option>
+        <option value="Organic Dairy">Organic Dairy</option>
+        <option value="Organic Bakery">Organic Bakery</option>
+        <option value="Organic Orchard">Organic Orchard</option>
+        <option value="Fit Nutrition">Fit Nutrition</option>
+        <option value="Health Plus">Health Plus</option>
+        <option value="Wellness Pro">Wellness Pro</option>
+        <option value="Gut Health">Gut Health</option>
+        <option value="Daily Health">Daily Health</option>
+      </select>
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search..." oninput="searchProducts()" style="width: 600px;" />
+      </div>
+      <button onclick="openCartPage()">Cart</button>
+      <button onclick="toggleLoginModal()">Login</button>
+    </div>
+    
+<div class="banner">
+  <img src="images/banner.jpg" alt="Mega Sale Banner" style="width: 1200px; border-radius: 10px; height: 400px; object-fit: cover; margin-bottom: 15px;">
+  <h2 style="color: grey; font-size:xx-large; font-family:cursive; margin: 0;">MEGA SALE</h2>
+  <p style="font-family: cursive;font-size:larger; color:gray"><b>LIMITED OFFER</b></p>
+  <div class="discount-circle">-60% OFF</div>
+</div>
+    <div class="weekend">
+      <p style="color: rgb(73, 72, 72); font-family: cursive;"><strong>ONLY THIS WEEKEND</strong></p>
+      <button onclick="openShopSection()" style="font-family: cursive;">SHOP NOW</button>
+    </div>
+    <div class="products" id="product-list"></div>
+  </div>
+
+  <!-- Login Modal -->
+  <div class="login-modal" id="login-modal">
+    <div class="login-container">
+      <h2 id="form-title">Login</h2>
+      <div class="input-group">
+        <label>Email</label>
+        <input type="email" id="email" />
+        <p class="error" id="email-error">Invalid email format</p>
+      </div>
+      <div class="input-group">
+        <label>Password</label>
+        <input type="password" id="password" />
+        <p class="error" id="password-error">Password must be at least 6 characters</p>
+      </div>
+      <button class="login-btn" onclick="handleFormSubmit()">Submit</button>
+      <div class="toggle-tab" onclick="toggleForm()">Don't have an account? Sign up</div>
+      <br>
+      <button onclick="toggleLoginModal()">Cancel</button>
+    </div>
+  </div>
+
+  <div id="shop-section">
+    <div class="header">
+      <button class="back-btn" onclick="goBackToApp()">← Back</button>
+      <h3 style="margin: 0 auto;">Shop More Products</h3>
+    </div>
+    <div class="products" id="shop-products"></div>
+  </div>
+
+  <div id="cart-page">
+    <button onclick="goBackToApp()">← Back</button>
+    <h2>Your Cart</h2>
+    <div id="cart-details"></div>
+    <p><strong>Total: Rs. <span id="cart-page-total">0</span></strong></p>
+    <button onclick="openPaymentPage()">Proceed to Payment</button>
+  </div>
+
+  <div id="payment-page">
+    <button onclick="goBackToApp()">← Back</button>
+    <h2>Payment</h2>
+    <p>Pay Rs. <span id="pay-amount">0</span> for your order.</p>
+    <input type="text" placeholder="Address" /><br>
+    <input type="text" placeholder="Card Number" /><br>
+    <input type="text" placeholder="Expiry Date" /><br>
+    <input type="text" placeholder="CVV" /><br>
+    <button onclick="makePayment()">Pay Now</button>
+  </div>
+
+  <div class="filter-modal" id="filter-modal">
+    <div class="filter-container">
+      <h3>Sort Products</h3>
+      <button onclick="sortProducts('low-high')">Price: Low to High</button><br><br>
+      <button onclick="sortProducts('high-low')">Price: High to Low</button><br><br>
+      <button onclick="closeFilterModal()">Close</button>
+    </div>
+  </div>
+  <script>
+    let cart = [];
+    let loginMode = true;
+    let productsData = [
+      // Fruits Category
+      { name: "Fresh Apples", price: 120, category: "Fruits", brand: "Nature's Best", image_url: "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=200" },
+      { name: "Organic Bananas", price: 80, category: "Fruits", brand: "Green Valley", image_url: "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=200" },
+      { name: "Premium Oranges", price: 150, category: "Fruits", brand: "Citrus Fresh", image_url: "https://images.unsplash.com/photo-1547514701-42782101795e?w=200" },
+      { name: "Sweet Mangoes", price: 200, category: "Fruits", brand: "Tropical Delight", image_url: "https://images.unsplash.com/photo-1553279768-865429fa0078?w=200" },
+      { name: "Fresh Strawberries", price: 300, category: "Fruits", brand: "Berry Farm", image_url: "https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=200" },
+      
+      // Vegetables Category
+      { name: "Fresh Tomatoes", price: 60, category: "Vegetables", brand: "Garden Fresh", image_url: "https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=200" },
+      { name: "Organic Carrots", price: 40, category: "Vegetables", brand: "Root Harvest", image_url: "https://images.unsplash.com/photo-1447175008436-1701707defca?w=200" },
+      { name: "Green Broccoli", price: 80, category: "Vegetables", brand: "Veggie Plus", image_url: "https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?w=200" },
+      { name: "Fresh Spinach", price: 50, category: "Vegetables", brand: "Leafy Greens", image_url: "https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=200" },
+      { name: "Bell Peppers", price: 120, category: "Vegetables", brand: "Colorful Harvest", image_url: "https://images.unsplash.com/photo-1525609004556-c46c7d6cf023?w=200" },
+      
+      // Dairy Category
+      { name: "Fresh Milk", price: 60, category: "Dairy", brand: "Dairy Pure", image_url: "https://images.unsplash.com/photo-1550583724-b2692b85b150?w=200" },
+      { name: "Greek Yogurt", price: 120, category: "Dairy", brand: "Creamy Delight", image_url: "https://images.unsplash.com/photo-1488477181946-6428a0291777?w=200" },
+      { name: "Cheddar Cheese", price: 200, category: "Dairy", brand: "Cheese Masters", image_url: "https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?w=200" },
+      { name: "Butter", price: 150, category: "Dairy", brand: "Golden Dairy", image_url: "https://images.unsplash.com/photo-1582735689369-4fe89db7114c?w=200" },
+      { name: "Cream", price: 100, category: "Dairy", brand: "Rich Cream", image_url: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=200" },
+      
+      // Bakery Category
+      { name: "Whole Wheat Bread", price: 80, category: "Bakery", brand: "Bread Masters", image_url: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=200" },
+      { name: "Croissants", price: 120, category: "Bakery", brand: "French Bakery", image_url: "https://images.unsplash.com/photo-1555507036-ab1f4038805a?w=200" },
+      { name: "Chocolate Cake", price: 400, category: "Bakery", brand: "Sweet Dreams", image_url: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=200" },
+      { name: "Cookies", price: 150, category: "Bakery", brand: "Cookie House", image_url: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=200" },
+      { name: "Muffins", price: 100, category: "Bakery", brand: "Muffin Delight", image_url: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=200" },
+      
+      // Meat & Poultry Category
+      { name: "Chicken Breast", price: 350, category: "Meat & Poultry", brand: "Fresh Poultry", image_url: "https://images.unsplash.com/photo-1604503468506-a8da13d82791?w=200" },
+      { name: "Beef Steak", price: 600, category: "Meat & Poultry", brand: "Prime Cuts", image_url: "https://images.unsplash.com/photo-1544025162-d76694265947?w=200" },
+      { name: "Pork Chops", price: 450, category: "Meat & Poultry", brand: "Pork Masters", image_url: "https://images.unsplash.com/photo-1604503468506-a8da13d82791?w=200" },
+      { name: "Lamb Mince", price: 500, category: "Meat & Poultry", brand: "Lamb Fresh", image_url: "https://images.unsplash.com/photo-1544025162-d76694265947?w=200" },
+      { name: "Turkey", price: 400, category: "Meat & Poultry", brand: "Turkey Farm", image_url: "https://images.unsplash.com/photo-1604503468506-a8da13d82791?w=200" },
+      
+      // Seafood Category
+      { name: "Salmon Fillet", price: 800, category: "Seafood", brand: "Ocean Fresh", image_url: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=200" },
+      { name: "Shrimp", price: 600, category: "Seafood", brand: "Coastal Catch", image_url: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=200" },
+      { name: "Tuna Steak", price: 700, category: "Seafood", brand: "Deep Sea", image_url: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=200" },
+      { name: "Cod Fish", price: 500, category: "Seafood", brand: "Fresh Catch", image_url: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=200" },
+      { name: "Crab", price: 1200, category: "Seafood", brand: "Crab Delight", image_url: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=200" },
+      
+      // Beverages Category
+      { name: "Orange Juice", price: 120, category: "Beverages", brand: "Juice Plus", image_url: "https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?w=200" },
+      { name: "Green Tea", price: 80, category: "Beverages", brand: "Tea Masters", image_url: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=200" },
+      { name: "Coffee Beans", price: 200, category: "Beverages", brand: "Coffee Roasters", image_url: "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=200" },
+      { name: "Sparkling Water", price: 60, category: "Beverages", brand: "Pure Water", image_url: "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=200" },
+      { name: "Energy Drink", price: 150, category: "Beverages", brand: "Power Boost", image_url: "https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?w=200" },
+      
+      // Snacks Category
+      { name: "Potato Chips", price: 100, category: "Snacks", brand: "Crispy Crunch", image_url: "https://images.unsplash.com/photo-1566478989037-eec170784d8b?w=200" },
+      { name: "Mixed Nuts", price: 250, category: "Snacks", brand: "Nutty Delight", image_url: "https://images.unsplash.com/photo-1599599810769-bcde5a160d32?w=200" },
+      { name: "Popcorn", price: 80, category: "Snacks", brand: "Pop Master", image_url: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=200" },
+      { name: "Chocolate Bars", price: 120, category: "Snacks", brand: "Choco Delight", image_url: "https://images.unsplash.com/photo-1549007994-cb92aaebd54b?w=200" },
+      { name: "Crackers", price: 90, category: "Snacks", brand: "Crispy Bites", image_url: "https://images.unsplash.com/photo-1566478989037-eec170784d8b?w=200" },
+      
+      // Condiments Category
+      { name: "Ketchup", price: 80, category: "Condiments", brand: "Sauce Masters", image_url: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=200" },
+      { name: "Mustard", price: 70, category: "Condiments", brand: "Spice Delight", image_url: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=200" },
+      { name: "Mayonnaise", price: 90, category: "Condiments", brand: "Creamy Sauce", image_url: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=200" },
+      { name: "Hot Sauce", price: 100, category: "Condiments", brand: "Spicy Heat", image_url: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=200" },
+      { name: "Soy Sauce", price: 60, category: "Condiments", brand: "Asian Taste", image_url: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=200" },
+      
+      // Grains & Cereals Category
+      { name: "Basmati Rice", price: 120, category: "Grains & Cereals", brand: "Rice Masters", image_url: "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=200" },
+      { name: "Quinoa", price: 200, category: "Grains & Cereals", brand: "Ancient Grains", image_url: "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=200" },
+      { name: "Oats", price: 150, category: "Grains & Cereals", brand: "Healthy Grains", image_url: "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=200" },
+      { name: "Pasta", price: 100, category: "Grains & Cereals", brand: "Pasta House", image_url: "https://images.unsplash.com/photo-1551892374-ecf8754cf8b0?w=200" },
+      { name: "Couscous", price: 180, category: "Grains & Cereals", brand: "Mediterranean", image_url: "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=200" },
+      
+      // Canned Goods Category
+      { name: "Canned Tomatoes", price: 60, category: "Canned Goods", brand: "Preserved Fresh", image_url: "https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=200" },
+      { name: "Canned Beans", price: 80, category: "Canned Goods", brand: "Bean Masters", image_url: "https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=200" },
+      { name: "Canned Tuna", price: 120, category: "Canned Goods", brand: "Ocean Preserved", image_url: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=200" },
+      { name: "Canned Corn", price: 70, category: "Canned Goods", brand: "Corn Fresh", image_url: "https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=200" },
+      { name: "Canned Peaches", price: 100, category: "Canned Goods", brand: "Fruit Preserved", image_url: "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=200" },
+      
+      // Frozen Foods Category
+      { name: "Frozen Pizza", price: 300, category: "Frozen Foods", brand: "Frozen Delight", image_url: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=200" },
+      { name: "Frozen Vegetables", price: 150, category: "Frozen Foods", brand: "Frozen Fresh", image_url: "https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?w=200" },
+      { name: "Ice Cream", price: 250, category: "Frozen Foods", brand: "Creamy Ice", image_url: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=200" },
+      { name: "Frozen Fish", price: 400, category: "Frozen Foods", brand: "Frozen Catch", image_url: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=200" },
+      { name: "Frozen Fries", price: 120, category: "Frozen Foods", brand: "Crispy Frozen", image_url: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=200" },
+      
+      // Organic Category
+      { name: "Organic Honey", price: 300, category: "Organic", brand: "Pure Nature", image_url: "https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=200" },
+      { name: "Organic Eggs", price: 180, category: "Organic", brand: "Organic Farm", image_url: "https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?w=200" },
+      { name: "Organic Milk", price: 120, category: "Organic", brand: "Organic Dairy", image_url: "https://images.unsplash.com/photo-1550583724-b2692b85b150?w=200" },
+      { name: "Organic Bread", price: 150, category: "Organic", brand: "Organic Bakery", image_url: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=200" },
+      { name: "Organic Apples", price: 200, category: "Organic", brand: "Organic Orchard", image_url: "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=200" },
+      
+      // Health & Wellness Category
+      { name: "Protein Powder", price: 800, category: "Health & Wellness", brand: "Fit Nutrition", image_url: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=200" },
+      { name: "Vitamin C", price: 400, category: "Health & Wellness", brand: "Health Plus", image_url: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=200" },
+      { name: "Omega-3", price: 600, category: "Health & Wellness", brand: "Wellness Pro", image_url: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=200" },
+      { name: "Probiotics", price: 500, category: "Health & Wellness", brand: "Gut Health", image_url: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=200" },
+      { name: "Multivitamins", price: 350, category: "Health & Wellness", brand: "Daily Health", image_url: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=200" }
+    ];
+
+    function fetchProducts() {
+      // Since we have local data, we'll use it directly
+      renderProducts();
+    }
+
+    function renderProducts(products = productsData) {
+      const list = document.getElementById("product-list");
+      list.innerHTML = "";
+      products.forEach(p => {
+        list.innerHTML += `
+          <div class="product-card" data-name="${p.name}" data-price="${p.price}" data-category="${p.category}" data-brand="${p.brand}">
+            <img src="${p.image_url}" alt="${p.name}" />
+            <h4>${p.name}</h4>
+            <p style="color: #666; font-size: 12px; margin: 5px 0;">${p.brand}</p>
+            <p style="font-weight: bold; color: #39b54a;">Rs. ${p.price}</p>
+            <button onclick="addToCart(this)">Add to Cart</button>
+          </div>`;
+      });
+    }
+
+
+    function searchProducts() {
+      let val = document.getElementById("searchInput").value.toLowerCase();
+      let filtered = productsData.filter(p => p.name.toLowerCase().includes(val));
+      renderProducts(filtered);
+    }
+
+    function filterByCategory(cat) {
+      if (cat === "") renderProducts();
+      else {
+        let filtered = productsData.filter(p => p.category === cat);
+        renderProducts(filtered);
+      }
+    }
+
+    function filterByBrand(brand) {
+      if (brand === "") renderProducts();
+      else {
+        let filtered = productsData.filter(p => p.brand === brand);
+        renderProducts(filtered);
+      }
+    }
+
+    window.onload = () => {
+  setTimeout(() => {
+    document.getElementById("splash-screen").style.display = "none";
+    document.getElementById("app-screen").style.display = "block";
+    fetchProducts(); // <- This loads data from get_products.php
+  }, 3000);
+};
+
+
+    function toggleLoginModal() {
+      let modal = document.getElementById("login-modal");
+      modal.style.display = modal.style.display === "flex" ? "none" : "flex";
+      modal.style.display = modal.style.display === "none" ? "flex" : "flex";
+    }
+
+    function toggleForm() {
+      loginMode = !loginMode;
+      document.getElementById("form-title").innerText = loginMode ? "Login" : "Sign Up";
+      document.querySelector(".toggle-tab").innerText = loginMode ? "Don't have an account? Sign up" : "Already have an account? Login";
+    }
+
+    function handleFormSubmit() {
+      let email = document.getElementById("email").value;
+      let password = document.getElementById("password").value;
+      let validEmail = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/.test(email);
+      let validPassword = password.length >= 6;
+      document.getElementById("email-error").style.display = validEmail ? "none" : "block";
+      document.getElementById("password-error").style.display = validPassword ? "none" : "block";
+      if (validEmail && validPassword) {
+        alert(loginMode ? "Login successful!" : "Signup successful!");
+        toggleLoginModal();
+      }
+    }
+
+    function addToCart(button) {
+      let card = button.closest(".product-card");
+      let name = card.dataset.name;
+      let price = parseFloat(card.dataset.price);
+      let item = cart.find(i => i.name === name);
+      item ? item.quantity++ : cart.push({ name, price, quantity: 1 });
+    }
+
+    function openCartPage() {
+      document.getElementById("app-screen").style.display = "none";
+      document.getElementById("cart-page").style.display = "block";
+      let details = document.getElementById("cart-details");
+      let total = 0;
+      details.innerHTML = "";
+      cart.forEach(item => {
+        total += item.price * item.quantity;
+        details.innerHTML += `<p>${item.name} x${item.quantity} - Rs. ${item.price * item.quantity}</p>`;
+      });
+      document.getElementById("cart-page-total").innerText = total;
+    }
+
+    function openPaymentPage() {
+      document.getElementById("cart-page").style.display = "none";
+      document.getElementById("payment-page").style.display = "block";
+      let total = cart.reduce((sum, i) => sum + i.price * i.quantity, 0);
+      document.getElementById("pay-amount").innerText = total;
+    }
+
+    function goBackToApp() {
+      ["cart-page", "shop-section", "payment-page"].forEach(id => {
+        document.getElementById(id).style.display = "none";
+      });
+      document.getElementById("app-screen").style.display = "block";
+    }
+
+    function openShopSection() {
+      document.getElementById("app-screen").style.display = "none";
+      document.getElementById("shop-section").style.display = "block";
+      document.getElementById("shop-products").innerHTML = document.getElementById("product-list").innerHTML;
+    }
+
+    function openFilterModal() {
+      document.getElementById("filter-modal").style.display = "flex";
+    }
+
+    function closeFilterModal() {
+      document.getElementById("filter-modal").style.display = "none";
+    }
+
+    function sortProducts(order) {
+      let sorted = [...productsData];
+      sorted.sort((a, b) => order === "low-high" ? a.price - b.price : b.price - a.price);
+      renderProducts(sorted);
+      closeFilterModal();
+    }
+
+    function makePayment() {
+      alert("Payment successful! Thank you for shopping at Field FreshMart.");
+      cart = [];
+      goBackToApp();
+    }
+  </script>
+  
+</body>
+</html>
